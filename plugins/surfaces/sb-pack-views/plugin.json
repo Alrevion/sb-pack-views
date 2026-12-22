@@ -1,0 +1,16 @@
+{
+  "name": "sb-pack-views",
+  "type": "surface",
+  "version": "0.1.2",
+  "core": ">=0.4 <0.5",
+  "description": "Декларативные Markdown-представления и примеры фильтров для memory и registry через sb search; без JavaScript.",
+  "executes": false,
+  "permissions": {
+    "network": false,
+    "shell": false,
+    "paths": []
+  },
+  "license": "PolyForm-Noncommercial-1.0.0",
+  "author": "Alrevion",
+  "failure_policy": "fail-open"
+}
