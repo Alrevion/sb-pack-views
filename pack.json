@@ -1,6 +1,6 @@
 {
   "pack": "sb-pack-views",
-  "version": "0.1.2",
+  "version": "0.1.3",
   "installs": [
     "plugins/surfaces/sb-pack-views",
     "surfaces/sb-pack-views"

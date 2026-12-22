@@ -1,21 +1,21 @@
 # sb-pack-views
 
-Содержит декларативные Markdown-шаблоны представлений поверх `memory/` и plugin registry: по домену, типу, срокам и повторной проверке.
+Declarative Markdown view templates over `memory/` and the plugin registry: by domain, type, due dates, and recheck status.
 
-Это не Dataview и не среда для произвольного JavaScript. Шаблоны описывают, какие данные показать; фактический поиск выполняется через `sb search`.
+This is not Dataview or an arbitrary JavaScript environment. Templates describe what to show; actual search is performed with `sb search`.
 
-## Что установится
+## What gets installed
 
-- `plugins/surfaces/sb-pack-views/` — манифест и правила;
-- `surfaces/sb-pack-views/queries/by-domain.md` — фильтр по домену;
-- `surfaces/sb-pack-views/queries/by-type.md` — фильтр по типу и статусу;
-- `surfaces/sb-pack-views/queries/due.md` — сроки и просрочка;
-- `surfaces/sb-pack-views/queries/recheck.md` — очередь повторной проверки;
-- `surfaces/sb-pack-views/queries/registry.md` — представление реестра плагинов.
+- `plugins/surfaces/sb-pack-views/` — plugin manifest and rules;
+- `surfaces/sb-pack-views/queries/by-domain.md` — filter by domain;
+- `surfaces/sb-pack-views/queries/by-type.md` — filter by type and status;
+- `surfaces/sb-pack-views/queries/due.md` — due dates and overdue items;
+- `surfaces/sb-pack-views/queries/recheck.md` — recheck queue;
+- `surfaces/sb-pack-views/queries/registry.md` — plugin registry view.
 
-## Установка
+## Installation
 
-Из официального реестра SBP:
+From the official SBP registry:
 
 ```bash
 sb install alrevion/sb-pack-views /path/to/vault
@@ -23,31 +23,31 @@ sb check /path/to/vault
 sb doctor /path/to/vault
 ```
 
-Можно установить локальный каталог вместо реестра:
+You can also install a local directory instead of the registry:
 
 ```bash
 sb install /path/to/sb-pack-views /path/to/vault
 ```
 
-Release-архив также поддерживается через `sb install <url-to-tar.gz> /path/to/vault --sha256 <hash>`.
+A release archive is also supported through `sb install <url-to-tar.gz> /path/to/vault --sha256 <hash>`.
 
-## Как пользоваться
+## Usage
 
-1. Выберите подходящий шаблон и укажите нужные фильтры: `domain`, `type`, `status`, `tags`, `due` или `recheck`.
-2. Для поиска по тексту используйте, например: `sb search "название заметки" /path/to/vault --type commitment --limit 20`.
-3. Представления реестра только для чтения: сохраняйте поля лицензии и метаданных скачивания.
+1. Choose a template and set the required filters: `domain`, `type`, `status`, `tags`, `due`, or `recheck`.
+2. For text search, for example: `sb search "note title" /path/to/vault --type commitment --limit 20`.
+3. Registry views are read-only: preserve license and download metadata.
 
-Подробные правила и поля шаблонов: `plugins/**/USAGE.md`.
+Detailed rules and template fields: `plugins/**/USAGE.md`.
 
-## Важно
+## Important
 
-- Фильтруйте атомы по `domain`, `type`, `status`, `tags`, `due` и `recheck`.
-- Используйте `sb search` для FTS5-поиска и Markdown-ссылки для перехода к атомам.
-- Не добавляйте произвольный JavaScript или remote code.
-- Registry-представления не должны раскрывать секреты или изменять метаданные.
+- Filter atoms by `domain`, `type`, `status`, `tags`, `due`, and `recheck`.
+- Use `sb search` for FTS5 search and Markdown links for atom navigation.
+- Do not add arbitrary JavaScript or remote code.
+- Registry views must not expose secrets or modify metadata.
 
-## Лицензия
+## License
 
 PolyForm Noncommercial License 1.0.0. Required Notice: Copyright (c) 2026 Alrevion
-(https://alrevion.com). Коммерческая лицензия: `COMMERCIAL-LICENSE.md`
+(https://alrevion.com). Commercial licensing: see `COMMERCIAL-LICENSE.md`
 (`team@alrevion.com`).

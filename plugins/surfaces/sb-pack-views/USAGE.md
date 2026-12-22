@@ -1,21 +1,21 @@
 # sb-pack-views
 
-Содержит декларативные Markdown-шаблоны представлений поверх `memory/` и plugin registry: по домену, типу, срокам и повторной проверке.
+Declarative Markdown view templates over `memory/` and the plugin registry: by domain, type, due dates, and recheck status.
 
-## Правила
+## Rules
 
-- Фильтруйте атомы по `domain`, `type`, `status`, `tags`, `due` и `recheck`.
-- Используйте `sb search` для FTS5-поиска и Markdown-ссылки для перехода к атомам.
-- Не добавляйте произвольный JavaScript или remote code.
-- Registry-представления не должны раскрывать секреты или изменять метаданные.
+- Filter atoms by `domain`, `type`, `status`, `tags`, `due`, and `recheck`.
+- Use `sb search` for FTS5 search and Markdown links for atom navigation.
+- Do not add arbitrary JavaScript or remote code.
+- Registry views must not expose secrets or modify metadata.
 
-## Файлы
+## Files
 
-- `plugins/surfaces/sb-pack-views/` — манифест и правила;
-- `surfaces/sb-pack-views/queries/by-domain.md` — фильтр по домену;
-- `surfaces/sb-pack-views/queries/by-type.md` — фильтр по типу и статусу;
-- `surfaces/sb-pack-views/queries/due.md` — сроки и просрочка;
-- `surfaces/sb-pack-views/queries/recheck.md` — очередь повторной проверки;
-- `surfaces/sb-pack-views/queries/registry.md` — представление реестра плагинов.
+- `plugins/surfaces/sb-pack-views/` — plugin manifest and rules;
+- `surfaces/sb-pack-views/queries/by-domain.md` — filter by domain;
+- `surfaces/sb-pack-views/queries/by-type.md` — filter by type and status;
+- `surfaces/sb-pack-views/queries/due.md` — due dates and overdue items;
+- `surfaces/sb-pack-views/queries/recheck.md` — recheck queue;
+- `surfaces/sb-pack-views/queries/registry.md` — plugin registry view.
 
-Пак декларативный: без исполняемого кода. Шаблоны и правила используются пользователем или агентом; автоматических записей в `memory/` нет.
+This is a declarative pack with no executable code. Users or agents apply the templates and rules; there are no automatic writes to `memory/`.
